@@ -23,6 +23,8 @@ services:
       - static:/static
   gateway:
     image: orlov4lex/kittygramm_nginx
+    depends_on:
+      - backend
     env_file: .env
     ports:
       - 80:80
