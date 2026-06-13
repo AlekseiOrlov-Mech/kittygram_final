@@ -10,8 +10,8 @@ DEBUG = True
 
 ALLOWED_HOSTS = ['51.250.37.199', 'kittygrammmmmmm.abrdns.com', 'localhost']
 
-SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-SECURE_SSL_REDIRECT = True
+# SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+# SECURE_SSL_REDIRECT = True
 
 INSTALLED_APPS = [
     'django.contrib.admin',
