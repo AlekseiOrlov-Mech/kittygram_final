@@ -10,7 +10,7 @@ services:
     volumes:
       - pg_data:/var/lib/postgresql/data
   backend:
-    image: orlov4lex/kittygramm_backend
+    image: orlov4lex/kittygramm_backend.setting
     env_file: .env
     volumes:
       - static:/backend_static
