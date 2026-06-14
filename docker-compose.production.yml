@@ -22,7 +22,7 @@ services:
     volumes:
       - static:/static
   gateway:
-    image: orlov4lex/kittygram_nginx
+    image: orlov4lex/kittygram_gateway
     depends_on:
       - backend
     env_file: .env
