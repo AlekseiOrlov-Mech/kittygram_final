@@ -3,7 +3,6 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
-from djoser.views import UserViewSet
 from rest_framework import routers
 
 router = routers.DefaultRouter()
@@ -12,10 +11,8 @@ router.register(r'achievements', AchievementViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/users/', UserViewSet.as_view({'post': 'create'}),
-         name='user-create'),
-    path('api/', include('djoser.urls')),  # Работа с пользователями
-    path('api/', include('djoser.urls.authtoken')),  # Работа с токенами
+    path('api/', include('djoser.urls')),
+    path('api/', include('djoser.urls.authtoken')),
     path('api/', include(router.urls)),
 ]
 
