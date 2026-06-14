@@ -10,19 +10,19 @@ services:
     volumes:
       - pg_data:/var/lib/postgresql/data
   backend:
-    image: orlov4lex/kittygramm_backend
+    image: orlov4lex/kittygram_backend
     env_file: .env
     volumes:
       - static:/backend_static
       - media:/media
   frontend:
     env_file: .env
-    image: orlov4lex/kittygramm_frontend
+    image: orlov4lex/kittygram_frontend
     command: cp -r /app/build/. /static/
     volumes:
       - static:/static
   gateway:
-    image: orlov4lex/kittygramm_nginx
+    image: orlov4lex/kittygram_nginx
     depends_on:
       - backend
     env_file: .env
