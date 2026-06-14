@@ -87,9 +87,7 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-# DJOSER = {
-#     'PASSWORD_VALIDATORS': AUTH_PASSWORD_VALIDATORS,
-# }
+
 LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'UTC'
@@ -100,6 +98,13 @@ USE_L10N = True
 
 USE_TZ = True
 
+DJOSER = {
+    'PERMISSIONS': {
+        'user_create': ['rest_framework.permissions.AllowAny'],
+        'user_list': ['rest_framework.permissions.IsAuthenticated'],
+    },
+    'PASSWORD_VALIDATORS': AUTH_PASSWORD_VALIDATORS,
+}
 
 STATIC_URL = '/static/'
 
@@ -112,7 +117,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.IsAuthenticated', 
+        # 'rest_framework.permissions.IsAuthenticated', 
     ],
 
     'DEFAULT_AUTHENTICATION_CLASSES': [
