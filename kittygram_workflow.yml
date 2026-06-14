@@ -1,4 +1,4 @@
-name: Main Kittygramm workflow
+name: Main Kittygram workflow
 
 on:
   push:
