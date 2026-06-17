@@ -6,11 +6,13 @@ volumes:
 services:
   db:
     image: postgres:13
+    restart: unless-stopped
     env_file: .env
     volumes:
       - pg_data:/var/lib/postgresql/data
   backend:
     image: orlov4lex/kittygram_backend
+    restart: unless-stopped
     depends_on:
       - db
     env_file: .env
@@ -20,11 +22,13 @@ services:
   frontend:
     env_file: .env
     image: orlov4lex/kittygram_frontend
+    restart: unless-stopped
     command: cp -r /app/build/. /static/
     volumes:
       - static:/static
   gateway:
     image: orlov4lex/kittygram_gateway
+    restart: unless-stopped
     depends_on:
       - backend
       - frontend
